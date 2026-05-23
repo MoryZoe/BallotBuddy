@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BallotBuddy - Election Process Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo">🗳️</div>
+                    <div class="title-section">
+                        <h1>BallotBuddy</h1>
+                        <p>Your Election Process Assistant</p>
+                    </div>
+                </div>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <span id="themeIcon">🌙</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Welcome Screen -->
+            <div id="welcomeScreen" class="screen active">
+                <div class="welcome-container">
+                    <div class="welcome-icon">👋</div>
+                    <h2>Welcome to BallotBuddy</h2>
+                    <p class="welcome-text">Your friendly guide to understanding the election process, timelines, and voting steps.</p>
+                    
+                    <div class="welcome-cards">
+                        <div class="welcome-card">
+                            <div class="card-icon">📋</div>
+                            <h3>Election Process</h3>
+                            <p>Learn about registration, voting, and counting</p>
+                        </div>
+                        <div class="welcome-card">
+                            <div class="card-icon">⏱️</div>
+                            <h3>Timeline Guide</h3>
+                            <p>Understand key dates and deadlines</p>
+                        </div>
+                        <div class="welcome-card">
+                            <div class="card-icon">❓</div>
+                            <h3>Ask Questions</h3>
+                            <p>Get answers about voting and elections</p>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary btn-large" id="startBtn">Get Started</button>
+                </div>
+            </div>
+
+            <!-- Main Menu -->
+            <div id="menuScreen" class="screen">
+                <div class="menu-container">
+                    <h2>How can we help you today?</h2>
+                    <div class="menu-grid">
+                        <button class="menu-item" data-action="process">
+                            <span class="menu-icon">📋</span>
+                            <span class="menu-label">Understand the Election Process</span>
+                            <span class="menu-arrow">→</span>
+                        </button>
+                        <button class="menu-item" data-action="timeline">
+                            <span class="menu-icon">📅</span>
+                            <span class="menu-label">View Election Timeline</span>
+                            <span class="menu-arrow">→</span>
+                        </button>
+                        <button class="menu-item" data-action="voting">
+                            <span class="menu-icon">✅</span>
+                            <span class="menu-label">How to Vote</span>
+                            <span class="menu-arrow">→</span>
+                        </button>
+                        <button class="menu-item" data-action="faq">
+                            <span class="menu-icon">❓</span>
+                            <span class="menu-label">FAQ & Quick Answers</span>
+                            <span class="menu-arrow">→</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Election Process Screen -->
+            <div id="processScreen" class="screen">
+                <div class="content-container">
+                    <h2>The Election Process</h2>
+                    <div class="process-timeline">
+                        <div class="process-step" data-step="1">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h3>Voter Registration</h3>
+                                <p>Citizens register to vote with their local election office. Eligibility varies by location but typically requires being 18+, a citizen, and meeting residency requirements.</p>
+                            </div>
+                        </div>
+                        <div class="process-step" data-step="2">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h3>Early & Mail-in Voting</h3>
+                                <p>Many jurisdictions offer early voting and mail-in ballots. Check your local requirements for deadlines and availability.</p>
+                            </div>
+                        </div>
+                        <div class="process-step" data-step="3">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h3>Election Day</h3>
+                                <p>Voters cast their ballots on election day. Polling locations are assigned based on voter registration. Bring required ID as needed in your jurisdiction.</p>
+                            </div>
+                        </div>
+                        <div class="process-step" data-step="4">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <h3>Ballot Counting</h3>
+                                <p>Election officials count ballots according to state law. This process includes various security checks and may use electronic or manual counting methods.</p>
+                            </div>
+                        </div>
+                        <div class="process-step" data-step="5">
+                            <div class="step-number">5</div>
+                            <div class="step-content">
+                                <h3>Certification</h3>
+                                <p>Election results are officially certified after recounts and audits are completed. This typically occurs within weeks of election day.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timeline Screen -->
+            <div id="timelineScreen" class="screen">
+                <div class="content-container">
+                    <h2>Election Timeline</h2>
+                    <div class="timeline-info">
+                        <p class="timeline-note">📌 Note: Timelines vary by location. Check with your local election office for specific dates.</p>
+                    </div>
+                    <div class="timeline-vertical">
+                        <div class="timeline-item">
+                            <div class="timeline-marker early"></div>
+                            <div class="timeline-content">
+                                <h3>6-8 Months Before</h3>
+                                <p><strong>Voter Registration Opens</strong></p>
+                                <p>Registration deadlines vary, typically 15-30 days before election.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-marker early"></div>
+                            <div class="timeline-content">
+                                <h3>2-3 Weeks Before</h3>
+                                <p><strong>Early Voting & Mail-in Ballots Available</strong></p>
+                                <p>Many states allow voting before election day. Request your mail-in ballot.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-marker election"></div>
+                            <div class="timeline-content">
+                                <h3>Election Day</h3>
+                                <p><strong>Cast Your Vote</strong></p>
+                                <p>Polls are typically open from 6 AM to 8 PM, but hours vary by location.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-marker after"></div>
+                            <div class="timeline-content">
+                                <h3>1-3 Weeks After</h3>
+                                <p><strong>Counting & Initial Results</strong></p>
+                                <p>Ballots are counted using various methods with security measures in place.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-marker after"></div>
+                            <div class="timeline-content">
+                                <h3>3-6 Weeks After</h3>
+                                <p><strong>Official Certification</strong></p>
+                                <p>Results are certified after audits and recounts are completed.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- How to Vote Screen -->
+            <div id="votingScreen" class="screen">
+                <div class="content-container">
+                    <h2>How to Vote</h2>
+                    <div class="voting-methods">
+                        <div class="method-card">
+                            <div class="method-icon">🏛️</div>
+                            <h3>In-Person Voting</h3>
+                            <div class="method-steps">
+                                <ol>
+                                    <li>Find your polling location</li>
+                                    <li>Bring required ID (varies by state)</li>
+                                    <li>Check in with poll workers</li>
+                                    <li>Mark your ballot</li>
+                                    <li>Cast your vote</li>
+                                </ol>
+                            </div>
+                        </div>
+                        <div class="method-card">
+                            <div class="method-icon">🗳️</div>
+                            <h3>Mail-in/Absentee Voting</h3>
+                            <div class="method-steps">
+                                <ol>
+                                    <li>Request your ballot (deadline varies)</li>
+                                    <li>Receive ballot by mail</li>
+                                    <li>Mark your selections</li>
+                                    <li>Sign the envelope</li>
+                                    <li>Return by deadline</li>
+                                </ol>
+                            </div>
+                        </div>
+                        <div class="method-card">
+                            <div class="method-icon">⏰</div>
+                            <h3>Early Voting</h3>
+                            <div class="method-steps">
+                                <ol>
+                                    <li>Check early voting dates</li>
+                                    <li>Visit early voting location</li>
+                                    <li>Check in with poll workers</li>
+                                    <li>Mark your ballot</li>
+                                    <li>Submit your vote</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="voting-checklist">
+                        <h3>Before You Vote</h3>
+                        <div class="checklist">
+                            <label class="checkbox-item">
+                                <input type="checkbox">
+                                <span>Verify your voter registration status</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox">
+                                <span>Know your polling location</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox">
+                                <span>Bring required identification</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox">
+                                <span>Research candidates and issues</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox">
+                                <span>Check registration deadlines</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Screen -->
+            <div id="faqScreen" class="screen">
+                <div class="content-container">
+                    <h2>Frequently Asked Questions</h2>
+                    <div class="faq-container">
+                        <div class="faq-item">
+                            <button class="faq-question">
+                                <span>Who is eligible to vote?</span>
+                                <span class="faq-icon">+</span>
+                            </button>
+                            <div class="faq-answer">
+                                <p>Generally, you must be:</p>
+                                <ul>
+                                    <li>18 years old or older</li>
+                                    <li>A U.S. citizen</li>
+                                    <li>A resident of the state/district</li>
+                                    <li>Not a convicted felon (varies by state)</li>
+                                    <li>Not adjudicated mentally incompetent (varies by state)</li>
+                                </ul>
+                                <p>Requirements vary by location, so check your local election office.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question">
+                                <span>How do I register to vote?</span>
+                                <span class="faq-icon">+</span>
+                            </button>
+                            <div class="faq-answer">
+                                <p>You can register to vote through:</p>
+                                <ul>
+                                    <li>Your state election website</li>
+                                    <li>Your local election office</li>
+                                    <li>When applying for a driver's license (Motor Voter law)</li>
+                                    <li>In person at registration offices</li>
+                                    <li>By mail (form varies by state)</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question">
+                                <span>What do I need to bring to vote?</span>
+                                <span class="faq-icon">+</span>
+                            </button>
+                            <div class="faq-answer">
+                                <p>ID requirements vary by state. You may need:</p>
+                                <ul>
+                                    <li>Government-issued photo ID</li>
+                                    <li>Driver's license</li>
+                                    <li>Passport</li>
+                                    <li>Military ID</li>
+                                    <li>Some states accept alternative documents</li>
+                                </ul>
+                                <p>Check your state's requirements before election day.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question">
+                                <span>Can I vote by mail?</span>
+                                <span class="faq-icon">+</span>
+                            </button>
+                            <div class="faq-answer">
+                                <p>Mail-in voting availability varies:</p>
+                                <ul>
+                                    <li>Some states are "no excuse" (anyone can vote by mail)</li>
+                                    <li>Others require an excuse (illness, travel, disability)</li>
+                                    <li>Request your ballot early - don't wait until the last minute</li>
+                                    <li>Ensure it's postmarked by election day or turned in on time</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question">
+                                <span>How are votes counted and verified?</span>
+                                <span class="faq-icon">+</span>
+                            </button>
+                            <div class="faq-answer">
+                                <p>Election security includes multiple steps:</p>
+                                <ul>
+                                    <li>Ballots counted per official procedures</li>
+                                    <li>Bipartisan poll observers present</li>
+                                    <li>Audits and recounts available</li>
+                                    <li>Voter verifiable paper trails maintained</li>
+                                    <li>Results certified by state officials</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question">
+                                <span>What if I can't vote on election day?</span>
+                                <span class="faq-icon">+</span>
+                            </button>
+                            <div class="faq-answer">
+                                <p>You have several options:</p>
+                                <ul>
+                                    <li>Vote early in-person during early voting period</li>
+                                    <li>Request an absentee/mail-in ballot</li>
+                                    <li>Vote by provisional ballot on election day</li>
+                                    <li>Check your state's rules on voting flexibility</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Screen -->
+            <div id="chatScreen" class="screen">
+                <div class="chat-container">
+                    <div class="chat-messages" id="chatMessages"></div>
+                    <div class="chat-input-area">
+                        <input 
+                            type="text" 
+                            id="chatInput" 
+                            class="chat-input" 
+                            placeholder="Ask me anything about elections and voting..."
+                            autocomplete="off"
+                        >
+                        <button class="btn btn-icon" id="sendBtn" aria-label="Send message">
+                            ➤
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Navigation Footer -->
+        <footer class="footer">
+            <nav class="nav-buttons">
+                <button class="nav-btn" id="homeBtn" aria-label="Home">
+                    <span>🏠</span>
+                    <span>Home</span>
+                </button>
+                <button class="nav-btn" id="chatBtn" aria-label="Chat">
+                    <span>💬</span>
+                    <span>Chat</span>
+                </button>
+                <button class="nav-btn" id="aboutBtn" aria-label="About">
+                    <span>ℹ️</span>
+                    <span>About</span>
+                </button>
+            </nav>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
